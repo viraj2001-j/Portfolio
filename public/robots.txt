@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://mviraj.vercel.app
+
+# Sitemaps
+Sitemap: https://mviraj.vercel.app/sitemap.xml

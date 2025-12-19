@@ -5,9 +5,29 @@ import { ReactNode } from 'react'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
-  title: 'Futuristic Portfolio | Software Engineer',
-  description: 'Next-gen software engineering portfolio',
-}
+  title: "Viraj Madusanka | Full Stack Developer",
+  description:
+    "Viraj Madusanka portfolio – Full Stack Developer specializing in React, Next.js, React Native, and modern web technologies.",
+  keywords: [
+    "Viraj Madusanka",
+    "Viraj portfolio",
+    "Full Stack Developer",
+    "React Developer",
+    "Next.js Developer",
+    "Sri Lanka Developer",
+  ],
+  authors: [{ name: "Viraj Madusanka" }],
+  robots: "index, follow",
+  openGraph: {
+    title: "Viraj Madusanka | Portfolio",
+    description:
+      "Official portfolio of Viraj Madusanka, Full Stack Developer.",
+    url: "https://mviraj.vercel.app",
+    siteName: "Viraj Portfolio",
+    type: "website",
+  },
+};
+
 
 interface RootLayoutProps {
   children: ReactNode

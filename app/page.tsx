@@ -1,6 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react';
-import Head from 'next/head';
+// import Head from 'next/head';
 import Header from '../components/Layout/Header';
 import Footer from '../components/Layout/Footer';
 // import AnimatedBackground from '../components/UI/AnimatedBackground';
@@ -46,9 +46,10 @@ const Home: React.FC = () => {
 
   return (
     <>
-   
+
       <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 text-white overflow-hidden">
         {/* <AnimatedBackground /> */}
+        
         <Header 
           // activeSection={activeSection} 
           // onSectionChange={scrollToSection}
