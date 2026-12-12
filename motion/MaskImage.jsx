@@ -1,10 +1,20 @@
 'use client';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap, useGSAP, MOTION } from './gsap';
 
 /** Clip-path reveal with a settling zoom, plus optional parallax inside the frame. */
-export default function MaskImage({ src, small, alt, ratio = '16 / 10', parallax = 0, eager = false, sizes = '(max-width: 900px) 100vw, 50vw', objectPosition = '', className = '' }) {
+export default function MaskImage({ src, small, alt, cycle, ratio = '16 / 10', parallax = 0, eager = false, sizes = '(max-width: 900px) 100vw, 50vw', objectPosition, className = '' }) {
   const ref = useRef(null);
+  const slides = cycle?.length ? cycle : [{ src, small, alt }];
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (slides.length < 2) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = setInterval(() => setActive(i => (i + 1) % slides.length), 4500);
+    return () => clearInterval(id);
+  }, [slides.length]);
+
   useGSAP(
     () => {
       const media = gsap.matchMedia();
@@ -25,15 +35,24 @@ export default function MaskImage({ src, small, alt, ratio = '16 / 10', parallax
 
   return (
     <figure ref={ref} className={`mask-image ${className}`} style={{ aspectRatio: ratio, position: 'relative' }}>
-      <img
-        src={src}
-        srcSet={small ? `${small} 640w, ${src} 853w` : undefined}
-        sizes={small ? sizes : undefined}
-        alt={alt}
-        loading={eager ? 'eager' : 'lazy'}
-        decoding="async"
-        style={objectPosition ? { objectPosition, transformOrigin: '50% 12%' } : undefined}
-      />
+      {slides.map((item, i) => (
+        <img
+          key={item.src}
+          src={item.src}
+          srcSet={item.small ? `${item.small} 640w, ${item.src} 853w` : undefined}
+          sizes={item.small ? sizes : undefined}
+          alt={item.alt}
+          aria-hidden={i !== active}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          style={{
+            ...(i > 0 ? { position: 'absolute', inset: 0 } : null),
+            ...(objectPosition ? { objectPosition, transformOrigin: '50% 12%' } : null),
+            opacity: i === active ? 1 : 0,
+            transition: 'opacity 0.9s ease',
+          }}
+        />
+      ))}
     </figure>
   );
 }
