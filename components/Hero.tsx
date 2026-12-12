@@ -21,14 +21,21 @@ export default function Hero() {
       const media = gsap.matchMedia();
 
       media.add(DESKTOP_MOTION, () => {
-        const S = 2.15;
+        // Smaller on short, wide screens so the name stays clear of the face.
+        const size = () => Math.min(2.15, (window.innerHeight / window.innerWidth) * 3.44);
         const gutter = () => parseFloat(getComputedStyle(root.current as Element).getPropertyValue('--gutter')) || 40;
+        // Distance from the top of the hero to the bottom of the name, ignoring transforms.
+        const layoutBottom = () => {
+          let y = name.offsetHeight;
+          for (let el: HTMLElement | null = name; el && el !== root.current; el = el.offsetParent as HTMLElement | null) y += el.offsetTop;
+          return y;
+        };
         gsap.set(name, { transformOrigin: '0% 100%' });
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
           scrollTrigger: { trigger: root.current, start: 'top top', end: '+=150%', pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true },
         });
-        tl.fromTo(name, { scale: S, x: () => window.innerWidth / 2 - gutter() - (name.offsetWidth * S) / 2 }, { scale: 1, x: 0, duration: 1 }, 0)
+        tl.fromTo(name, { scale: size, x: () => window.innerWidth / 2 - gutter() - (name.offsetWidth * size()) / 2, y: () => window.innerHeight * 0.92 - layoutBottom() }, { scale: 1, x: 0, y: 0, duration: 1 }, 0)
           .fromTo(photo, { clipPath: ARCH_FROM, x: () => -window.innerWidth * 0.25 }, { clipPath: ARCH_TO, x: 0, duration: 1 }, 0)
           .fromTo(image, { scale: 1.25 }, { scale: 1, duration: 1 }, 0)
           .fromTo(extras, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.08 }, 0.62)
@@ -50,7 +57,7 @@ export default function Hero() {
   return (
     <section ref={root} id="top" className="hero tone-ink" tabIndex={-1}>
       <div className="hero-photo">
-        <img src="/media/portrait/viraj.webp" srcSet="/media/portrait/viraj-640.webp 640w, /media/portrait/viraj.webp 768w" sizes="(max-width: 900px) 80vw, 50vw" alt="Viraj in a black button-up shirt, studio portrait" width="768" height="1024" fetchPriority="high" />
+        <img src="/media/portrait/viraj.webp" srcSet="/media/portrait/viraj-640.webp 640w, /media/portrait/viraj.webp 960w" sizes="(max-width: 900px) 80vw, 50vw" alt="Viraj in a black button-up shirt, studio portrait" width="960" height="1280" fetchPriority="high" />
       </div>
       <div className="hero-copy">
         <p className="hero-status hero-extra"><span aria-hidden="true" />Available for freelance work</p>

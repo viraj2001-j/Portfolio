@@ -271,7 +271,7 @@ export const education = [
     year: '2023',
     title: 'Higher Diploma in Computing and Software Engineering',
     place: 'ICBT Campus, Kurunegala',
-    detail: 'Software engineering, data structures, algorithms and web development. This is where the five projects above were built.',
+    detail: 'Software engineering, data structures, algorithms and web development. This is where my first five projects were built.',
     results: [] as string[],
   },
   {
