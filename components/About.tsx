@@ -29,9 +29,13 @@ export default function About() {
         </p>
         <div className="about-photo">
           <MaskImage
-            src="/media/portrait/viraj-casual.webp"
-            small="/media/portrait/viraj-casual-640.webp"
-            alt="Viraj in a white shirt and black trousers, full-length studio portrait"
+            src="/media/portrait/viraj-alt.webp"
+            small="/media/portrait/viraj-alt-640.webp"
+            alt="Viraj in a dark suit and tie, full-length studio portrait"
+            cycle={[
+              { src: '/media/portrait/viraj-alt.webp', small: '/media/portrait/viraj-alt-640.webp', alt: 'Viraj in a dark suit and tie, full-length studio portrait' },
+              { src: '/media/portrait/viraj-casual.webp', small: '/media/portrait/viraj-casual-640.webp', alt: 'Viraj in a white shirt and black trousers, full-length studio portrait' },
+            ]}
             ratio="4 / 5"
             parallax={4}
             objectPosition="50% 0%"
