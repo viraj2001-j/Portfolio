@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { Check, Copy, ArrowDownToLine } from 'lucide-react';
 import SplitHeading from '@/motion/SplitHeading';
 import Reveal from '@/motion/Reveal';
+import MaskImage from '@/motion/MaskImage';
 import { person } from '@/data/content';
 
 export default function Contact() {
@@ -23,10 +24,22 @@ export default function Contact() {
   return (
     <section id="get-in-touch" className="contact tone-violet" tabIndex={-1}>
       <div className="wrap">
-        <SplitHeading className="display" by="words">Let&apos;s create something together</SplitHeading>
-        <Reveal as="p" className="lead">
-          I&apos;m open to new projects, creative ideas and chances to be part of your vision. I usually reply within 24 hours.
-        </Reveal>
+        <div className="contact-intro">
+          <div className="contact-copy">
+            <SplitHeading className="display" by="words">Let&apos;s create something together</SplitHeading>
+            <Reveal as="p" className="lead">
+              I&apos;m open to new projects, creative ideas and chances to be part of your vision. I usually reply within 24 hours.
+            </Reveal>
+          </div>
+          <MaskImage
+            className="contact-photo"
+            src="/media/portrait/viraj-alt.webp"
+            small="/media/portrait/viraj-alt-640.webp"
+            alt="Viraj in a dark suit and tie, full-length studio portrait"
+            ratio="2 / 3"
+            sizes="(max-width: 900px) 70vw, 340px"
+          />
+        </div>
         <Reveal className="contact-mail">
           <a href={`mailto:${person.email}`} className="contact-email" data-cursor="Write">{person.email}</a>
           <button type="button" className="copy" onClick={copy}>

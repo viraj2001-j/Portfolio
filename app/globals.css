@@ -257,6 +257,10 @@ main:focus, section:focus { outline: none; }
 .contact { padding-block: var(--section); }
 .contact .wrap { display: grid; gap: 36px; justify-items: start; }
 .contact .lead { color: #fff; }
+.contact-intro { display: grid; gap: 40px; width: 100%; }
+.contact-copy { display: grid; gap: 36px; align-content: end; justify-items: start; }
+.contact-photo { width: min(70%, 340px); }
+@media (min-width: 900px) { .contact-intro { grid-template-columns: minmax(0, 1fr) clamp(240px, 24vw, 340px); gap: 6vw; } .contact-photo { width: 100%; } }
 .contact-mail { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; max-width: 100%; }
 .contact-email { max-width: 100%; overflow-wrap: anywhere; font: 700 clamp(1.7rem, 6.2vw, 5.6rem)/1 var(--font-display); font-stretch: 75%; letter-spacing: -0.03em; background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat; transition: background-size 0.7s var(--ease); padding-bottom: 6px; }
 .contact-email:hover, .contact-email:focus-visible { background-size: 100% 3px; }

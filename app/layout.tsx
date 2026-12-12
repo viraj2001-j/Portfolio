@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: 'Viraj Madusanka | Full Stack Developer',
   description:
-    'Viraj Madusanka portfolio – Full Stack Developer specializing in React, Next.js, React Native, and modern web technologies.',
+    'Viraj Madusanka portfolio – Full Stack Developer specializing in React, Next.js and modern web technologies.',
   keywords: ['Viraj Madusanka', 'Viraj portfolio', 'Full Stack Developer', 'React Developer', 'Next.js Developer', 'Sri Lanka Developer'],
   authors: [{ name: 'Viraj Madusanka' }],
   robots: 'index, follow',
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
     url: site,
     siteName: 'Viraj Portfolio',
     type: 'website',
-    images: [{ url: `${site}/logo.png`, width: 512, height: 512 }],
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Viraj Weerathunga, full-stack developer' }],
   },
-  twitter: { card: 'summary', title: 'Viraj Madusanka | Portfolio', description: 'Official portfolio of Viraj Madusanka, Full Stack Developer.', images: [`${site}/logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Viraj Madusanka | Portfolio', description: 'Official portfolio of Viraj Madusanka, Full Stack Developer.', images: ['/og.jpg'] },
 };
 
 export const viewport: Viewport = { themeColor: '#14102B' };
