@@ -1,0 +1,36 @@
+'use client';
+import { useRef } from 'react';
+import { gsap, useGSAP, MOTION } from '@/motion/gsap';
+import MaskImage from '@/motion/MaskImage';
+import { about } from '@/data/content';
+
+/** The introduction is set large; each word lights up as it passes the middle of the screen. */
+export default function About() {
+  const root = useRef<HTMLElement>(null);
+  const words = about.split(' ');
+
+  useGSAP(
+    () => {
+      const media = gsap.matchMedia();
+      media.add(MOTION, () => {
+        gsap.fromTo('.about-text span', { opacity: 0.14 }, { opacity: 1, stagger: 0.5, ease: 'none', scrollTrigger: { trigger: '.about-text', start: 'top 78%', end: 'bottom 52%', scrub: true } });
+      });
+    },
+    { scope: root },
+  );
+
+  return (
+    <section ref={root} id="about" className="about tone-paper" tabIndex={-1}>
+      <div className="wrap about-grid">
+        <p className="about-text">
+          {words.map((word, i) => (
+            <span key={i}>{word}{' '}</span>
+          ))}
+        </p>
+        <div className="about-photo">
+          <MaskImage src="/media/portrait/viraj-full.png" small="/media/portrait/viraj-full.png" alt="Full length portrait of Viraj wearing a white shirt and black trousers" ratio="4 / 5" parallax={6} sizes="(max-width: 900px) 70vw, 26vw" className="about-portrait" />
+        </div>
+      </div>
+    </section>
+  );
+}
