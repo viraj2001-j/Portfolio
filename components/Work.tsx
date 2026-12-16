@@ -70,7 +70,7 @@ function Reel({ onOpen }: { onOpen: (p: Project) => void }) {
           if (!projects[index].video) {
             const segmentStart = REEL_STARTS[index];
             const segmentEnd = REEL_STARTS[index + 1] ?? PROJECT_SCROLL_SECONDS;
-            const image = root.current?.querySelector('.project-image-preview img');
+            const image = root.current?.querySelector<HTMLImageElement>('.project-image-preview img');
             image?.style.setProperty('--scroll-progress', String(gsap.utils.clamp(0, 1, (seconds - segmentStart) / (segmentEnd - segmentStart))));
           }
           setActive(prev => (prev === index ? prev : index));
@@ -95,7 +95,7 @@ function Reel({ onOpen }: { onOpen: (p: Project) => void }) {
       const seconds = triggerProgress * PROJECT_SCROLL_SECONDS;
       const start = REEL_STARTS[active];
       const end = REEL_STARTS[active + 1] ?? PROJECT_SCROLL_SECONDS;
-      const image = root.current?.querySelector('.project-image-preview img');
+      const image = root.current?.querySelector<HTMLImageElement>('.project-image-preview img');
       image?.style.setProperty('--scroll-progress', String(gsap.utils.clamp(0, 1, (seconds - start) / (end - start))));
     });
     return () => cancelAnimationFrame(frame);

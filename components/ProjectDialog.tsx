@@ -27,7 +27,8 @@ export default function ProjectDialog({ project, onClose }: { project: Project; 
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from(panel.current?.querySelectorAll('.dialog-text > *') ?? [], { y: 18, autoAlpha: 0, duration: 0.55, stagger: 0.04, ease: 'power3.out' });
-      gsap.from(panel.current?.querySelector('.dialog-video'), { clipPath: 'inset(0 0 100% 0)', duration: 0.7, ease: 'power4.inOut' });
+      const preview = panel.current?.querySelector('.dialog-video');
+      if (preview) gsap.from(preview, { clipPath: 'inset(0 0 100% 0)', duration: 0.7, ease: 'power4.inOut' });
     });
 
     return () => {
