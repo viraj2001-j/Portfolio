@@ -16,6 +16,11 @@ export const metadata: Metadata = {
   keywords: ['Viraj Madusanka', 'Viraj portfolio', 'Full Stack Developer', 'React Developer', 'Next.js Developer', 'Sri Lanka Developer'],
   authors: [{ name: 'Viraj Madusanka' }],
   robots: 'index, follow',
+  icons: {
+    icon: '/logo.png',
+    shortcut: '/logo.png',
+    apple: '/logo.png',
+  },
   alternates: { canonical: '/' },
   openGraph: {
     title: 'Viraj Madusanka | Portfolio',
