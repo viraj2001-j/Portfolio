@@ -28,7 +28,7 @@ export default function Marquee({ items, tone = 'tone-ink', outline = false, rev
           onUpdate: self => {
             const v = self.getVelocity();
             if (Math.abs(v) > 40) state.sign = v > 0 ? 1 : -1;
-            state.boost = Math.min(14, Math.abs(v) / 220);
+            state.boost = Math.min(18, Math.abs(v) / 180);
             skew(gsap.utils.clamp(-9, 9, v / -260));
           },
         });
@@ -38,7 +38,7 @@ export default function Marquee({ items, tone = 'tone-ink', outline = false, rev
         const tick = (_t: number, delta: number) => {
           if (!visible) return;
           state.boost *= 0.94;
-          state.x += dir * state.sign * (0.06 + state.boost * 0.05) * delta;
+          state.x += dir * state.sign * (0.08 + state.boost * 0.055) * delta;
           const w = half();
           if (w > 0) state.x = gsap.utils.wrap(-w, 0, state.x);
           gsap.set(el, { x: state.x });
