@@ -163,7 +163,7 @@ export const projects: Project[] = [
     short: 'A C# desktop tool for tracking daily product stock, sales, expenses and shop finances, with Excel support.',
     long: 'Built a desktop management system for a hardware shop to keep daily product and money records organized. The system brings product inventory, sales, expenses and daily financial summaries together, with Excel import and export support for working with shop records.',
     features: ['Daily product and inventory records', 'Sales and expense tracking', 'Daily income and profit summaries', 'Excel import and export'],
-    tech: ['C#', 'Microsoft Excel', 'Cloudflare R2'],
+    tech: ['C#', 'Microsoft Excel'],
     category: 'Desktop',
     video: '',
     image: '/Images/hardware-daily-management.png',
@@ -212,6 +212,7 @@ export const skillGroups: { title: string; blurb: string; skills: Skill[] }[] = 
       { name: 'Android Studio', level: 'Comfortable', note: 'Building native Android apps.' },
       { name: 'Visual Studio', level: 'Comfortable', note: 'Building and debugging .NET projects.' },
       { name: 'Postman', level: 'Comfortable', note: 'Testing and documenting APIs.' },
+      { name: 'Cloudflare R2', level: 'Comfortable', note: 'Object storage for files and project assets.' },
     ],
   },
   {
