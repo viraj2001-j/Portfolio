@@ -24,9 +24,10 @@ function Facts({ project }: { project: Project }) {
   );
 }
 
-/** Desktop: pinned scroll scrubs five video projects, then two screenshot projects. */
+/** Desktop: pinned scroll scrubs the project reel and reveals screenshot projects. */
 function Reel({ onOpen }: { onOpen: (p: Project) => void }) {
   const root = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLOListElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const trigger = useRef<ScrollTrigger | null>(null);
   const [active, setActive] = useState(0);
@@ -90,6 +91,10 @@ function Reel({ onOpen }: { onOpen: (p: Project) => void }) {
 
   useEffect(() => {
     if (projects[active].video) return undefined;
+    if (!first.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const preview = root.current?.querySelector('.reel-screen .project-image-preview');
+      if (preview) gsap.fromTo(preview, { autoAlpha: 0.72, scale: 0.97, y: 16 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.65, ease: 'power3.out', overwrite: true });
+    }
     const frame = requestAnimationFrame(() => {
       const triggerProgress = trigger.current?.progress ?? 0;
       const seconds = triggerProgress * PROJECT_SCROLL_SECONDS;
@@ -99,6 +104,17 @@ function Reel({ onOpen }: { onOpen: (p: Project) => void }) {
       image?.style.setProperty('--scroll-progress', String(gsap.utils.clamp(0, 1, (seconds - start) / (end - start))));
     });
     return () => cancelAnimationFrame(frame);
+  }, [active]);
+
+  useEffect(() => {
+    const listElement = list.current;
+    const activeRow = listElement?.querySelector<HTMLButtonElement>('[aria-current="true"]')?.closest<HTMLLIElement>('li');
+    if (!listElement || !activeRow) return;
+    const rowTop = activeRow.offsetTop;
+    const rowBottom = rowTop + activeRow.clientHeight;
+    if (rowTop < listElement.scrollTop || rowBottom > listElement.scrollTop + listElement.clientHeight) {
+      listElement.scrollTop = Math.max(0, rowTop - (listElement.clientHeight - activeRow.clientHeight) / 2);
+    }
   }, [active]);
 
   const jump = (i: number) => {
@@ -130,7 +146,7 @@ function Reel({ onOpen }: { onOpen: (p: Project) => void }) {
           <a className="btn btn--line work-github work-github--reel" href={person.github} target="_blank" rel="noopener noreferrer">
             <Github size={18} aria-hidden="true" /><span>View GitHub</span><ArrowUpRight size={16} aria-hidden="true" />
           </a>
-          <ol className="reel-list">
+          <ol ref={list} className="reel-list">
             {projects.map((p, i) => (
               <li key={p.slug}>
                 <button type="button" aria-current={i === active ? 'true' : undefined} onClick={() => jump(i)} data-cursor="Play">

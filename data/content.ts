@@ -144,12 +144,36 @@ export const projects: Project[] = [
     video: '',
     image: '/Images/rent.png',
   },
+  {
+    slug: 'randhika-driving-school',
+    title: 'Driving School Management System',
+    kind: 'Driving school administration platform for Randhika Learners',
+    short: 'A centralized dashboard for organizing learner applications, exam progress, student records and payments.',
+    long: 'Developed a Next.js management system for Randhika Learners to bring key driving school administration into one place. The dashboard helps staff review student applications, maintain learner records, monitor written and driving exam progress, manage payments and handle exam rescheduling.',
+    features: ['Student application and record management', 'Written and driving exam tracking', 'Payment status and balance overview', 'Exam rescheduling management', 'Dashboard summaries for learner progress'],
+    tech: ['Next.js'],
+    category: 'Full-stack',
+    video: '',
+    image: '/Images/driving.png',
+  },
+  {
+    slug: 'hardware-daily-management',
+    title: 'Daily Product & Money Management System',
+    kind: 'Hardware shop desktop management system',
+    short: 'A C# desktop tool for tracking daily product stock, sales, expenses and shop finances, with Excel support.',
+    long: 'Built a desktop management system for a hardware shop to keep daily product and money records organized. The system brings product inventory, sales, expenses and daily financial summaries together, with Excel import and export support for working with shop records.',
+    features: ['Daily product and inventory records', 'Sales and expense tracking', 'Daily income and profit summaries', 'Excel import and export'],
+    tech: ['C#', 'Microsoft Excel', 'Cloudflare R2'],
+    category: 'Desktop',
+    video: '',
+    image: '/Images/hardware-daily-management.png',
+  },
 ];
 
 // Seconds each project gets in the scroll-scrubbed reel (public/media/video/reel.*, 23s, 0.5s fades).
 export const REEL_SECONDS = 23;
-export const REEL_STARTS = [0, 4.5, 9, 13.5, 18, 23, 27.5, 32];
-export const PROJECT_SCROLL_SECONDS = 36.5;
+export const REEL_STARTS = [0, 4.5, 9, 13.5, 18, 23, 27.5, 32, 36.5, 41];
+export const PROJECT_SCROLL_SECONDS = 45.5;
 
 export type Level = 'Confident' | 'Comfortable' | 'Learning';
 export type Skill = { name: string; level: Level; note: string };
